@@ -1,0 +1,126 @@
+table DimDate
+	lineageTag: c1a20199-b64f-48a9-ab66-903ca6e89bd6
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: General Date
+		lineageTag: 4fd5a8a8-5a19-4663-b93e-20aa026e1a4b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year = YEAR ( 'DimDate'[Date])
+		formatString: 0
+		lineageTag: 425fbcd9-9a67-4567-8eec-58380878f34d
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter = ```
+			"Q" & FORMAT ('DimDate'[Date], "Q" )
+			
+			```
+		lineageTag: d3996e1c-67de-4be7-95fa-8e7a3cb9ce52
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column QuarterName = "Q" & FORMAT ('DimDate'[Date], "Q" ) & " " & YEAR ( 'DimDate'[Date] )
+		lineageTag: 0cc6638c-6f95-487c-92ba-fc12437ac887
+		summarizeBy: none
+		sortByColumn: YearQuarterSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearQuarterSort = YEAR ( 'DimDate'[Date] ) * 100 + ROUNDUP ( MONTH ( 'DimDate'[Date]) / 3, 0 )
+		isHidden
+		lineageTag: fd9e3026-ab0d-4623-b06c-9dfada08710f
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MonthNumber = MONTH ( 'DimDate'[Date] )
+		formatString: 0
+		lineageTag: 60b0db02-e8d0-4674-a6e4-5bf0702f868b
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthName = FORMAT ( 'DimDate'[Date], "MMM" )
+		lineageTag: 975fbcbf-a5d3-4faa-a378-33b1182f5cd0
+		summarizeBy: none
+		sortByColumn: MonthNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthYear = FORMAT ( 'DimDate'[Date], "mmm yyyy" )
+		lineageTag: 8795e7b9-8ced-4a22-905f-6473b49e1a6a
+		summarizeBy: none
+		sortByColumn: MonthYearSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthYearSort = YEAR ( 'DimDate'[Date]) * 100 + MONTH ( 'DimDate'[Date] )
+		isHidden
+		formatString: 0
+		lineageTag: 084992d2-1005-4efc-a30d-9c3cfccbb91f
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayOfMonth = DAY ( 'DimDate'[Date] )
+		formatString: 0
+		lineageTag: ab90a8cc-1369-490e-bd2f-3308f85d19f5
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayName = FORMAT ('DimDate'[Date], "dddd" )
+		lineageTag: 94e803bf-a05e-47b7-85d4-a4ba30a67c01
+		summarizeBy: none
+		sortByColumn: WeekdayNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekdayNumber = WEEKDAY ( 'DimDate'[Date], 2 )
+		isHidden
+		formatString: 0
+		lineageTag: fd45cffa-4867-4237-8bfa-caff77277b0b
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsWeekend = IF ( WEEKDAY ( 'DimDate'[Date], 2 ) >= 5, "Weekend", "Weekday" )
+		lineageTag: deda9533-1728-46e5-ac4f-9b1e655e2212
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsRamadan = ```
+			
+			IF (
+			    ( 'DimDate'[Date] >= DATE ( 2023, 3, 23 ) && 'DimDate'[Date] <= DATE ( 2023, 4, 20 ) )
+			        || ( 'DimDate'[Date] >= DATE ( 2024, 3, 11 ) && 'DimDate'[Date] <= DATE ( 2024, 4, 9 ) )
+			        || ( 'DimDate'[Date] >= DATE ( 2025, 3, 1 ) && 'DimDate'[Date] <= DATE ( 2025, 3, 30 ) ),
+			    1,
+			    0
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 3be4153d-e2f7-42b3-a0d9-60e37db6d27d
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimDate = calculated
+		mode: import
+		source = CALENDAR ( DATE ( 2023, 1, 1 ), DATE ( 2025, 12, 31 ) )
+
+	annotation PBI_Id = d8431c89f7aa44819acbb6689b203d0d
+

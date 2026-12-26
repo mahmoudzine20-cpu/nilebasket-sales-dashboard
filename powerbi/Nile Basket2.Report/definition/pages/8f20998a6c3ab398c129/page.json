@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "8f20998a6c3ab398c129",
+  "displayName": "Time & Channel",
+  "displayOption": "FitToPage",
+  "height": 900,
+  "width": 1600,
+  "pageBinding": {
+    "name": "7a0312910ca30806bb21",
+    "type": "Default",
+    "parameters": []
+  }
+}

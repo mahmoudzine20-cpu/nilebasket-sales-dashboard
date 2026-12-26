@@ -1,0 +1,9 @@
+# Power BI local and machine-specific state
+.pbi/
+*.pbix
+*.pbix.bak
+*.abf
+
+# OS noise
+.DS_Store
+Thumbs.db

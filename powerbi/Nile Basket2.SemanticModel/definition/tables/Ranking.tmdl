@@ -1,0 +1,65 @@
+table Ranking
+	lineageTag: 2d661211-9c1d-45c6-aea0-6ac688b25bb6
+
+	measure 'Product Revenue Rank' = RANKX ( ALLSELECTED ( DimProduct[ProductName] ), [Total Revenue], , DESC, DENSE )
+		formatString: 0
+		lineageTag: 83ec04c4-6176-4080-81f6-3b1ee40aeae8
+
+	measure 'Store Revenue Rank' = RANKX ( ALLSELECTED ( DimStore[StoreName] ), [Total Revenue], , DESC, DENSE )
+		formatString: 0
+		lineageTag: 10e34a18-449a-4be4-9f1b-26f9feeba674
+
+	measure 'Customer Revenue Rank' =
+			
+			VAR CustomerScope = FILTER ( ALLSELECTED ( DimCustomer ), DimCustomer[CustomerID] <> "CUST-00000" )
+			RETURN
+			    RANKX ( CustomerScope, [Total Revenue], , DESC, DENSE )
+		formatString: 0
+		lineageTag: 40147bc0-436a-4931-95b6-a01330d20533
+
+	measure 'Top 5 Products Revenue' = CALCULATE ( [Total Revenue], KEEPFILTERS ( TOPN ( 5, ALLSELECTED ( DimProduct[ProductName] ), [Total Revenue], DESC ) ) )
+		lineageTag: c0a5ca00-7f2c-4feb-91a2-70197a62e012
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Bottom 5 Products Revenue' = CALCULATE ( [Total Revenue], KEEPFILTERS ( TOPN ( 5, ALLSELECTED ( DimProduct[ProductName] ), [Total Revenue], ASC ) ) )
+		lineageTag: 46483249-3fdf-409c-a95b-1630d45584f0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Top 5 Customers Revenue' = ```
+			CALCULATE ( [Total Revenue], KEEPFILTERS ( TOPN ( 5, FILTER ( ALLSELECTED ( DimCustomer ), DimCustomer[CustomerID] <> "CUST-00000" ), [Total Revenue], DESC ) ) )
+			
+			```
+		lineageTag: e9c2d46a-a97e-4fd7-a6e3-9807607e8808
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Top 5 Customers Share %' = DIVIDE ( [Top 5 Customers Revenue], [Total Revenue] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: fabf66d1-313f-4a81-9e92-fdf2ca9260c2
+
+	measure 'Top 5 Products Share %' = ```
+			DIVIDE ( [Top 5 Products Revenue], [Total Revenue] )
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: a15995a2-a10a-436c-9c2d-c6dd8c4e419d
+
+	column Column
+		formatString: 0
+		lineageTag: 9ab268a9-5179-4201-a27e-736384ed8260
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Ranking = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = e5cb67bf4420420684b31c22302d3a94
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

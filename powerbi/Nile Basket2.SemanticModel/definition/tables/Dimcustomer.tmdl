@@ -1,0 +1,70 @@
+table Dimcustomer
+	lineageTag: b94b7dde-cd05-4d53-bd88-28fe14df94b2
+
+	column CustomerID
+		dataType: string
+		lineageTag: 15910c57-3c44-4a60-ae4d-fcd5b3592834
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerName
+		dataType: string
+		lineageTag: 67b9c3ef-deba-4769-b0ca-afde5289cb2f
+		summarizeBy: none
+		sourceColumn: CustomerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 8e726375-eb30-40e8-b3be-78f220a2036a
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segment
+		dataType: string
+		lineageTag: 3fb1d02a-f678-437e-a625-01c299751810
+		summarizeBy: none
+		sourceColumn: Segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column JoinDate
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 028dd563-32b2-46ee-9fab-5960924e560f
+		summarizeBy: none
+		sourceColumn: JoinDate
+
+		variation Variation
+			isDefault
+			relationship: 3cecdcab-4107-42e4-8f7b-e0633b3726fb
+			defaultHierarchy: LocalDateTable_9a993cfc-a976-4f39-b202-c0c516075f15.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Dimcustomer = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\mahmoudzain\Downloads\NileBasket-PowerBI-Kit-e072a206\NileBasket-PowerBI-Kit\data\customer_master.csv"),[Delimiter=",", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"CustomerID", type text}, {"CustomerName", type text}, {"City", type text}, {"Segment", type text}, {"JoinDate", type date}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

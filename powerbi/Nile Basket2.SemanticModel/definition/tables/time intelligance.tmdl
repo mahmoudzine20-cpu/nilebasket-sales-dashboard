@@ -1,0 +1,85 @@
+table 'time intelligance'
+	lineageTag: b8ba37bf-24ac-4c54-8b66-4f9736c44adc
+
+	measure 'Revenue LY' = CALCULATE ( [Total Revenue], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+		lineageTag: 79cebbad-cf4f-468e-90b0-50c19604b5ff
+
+	measure 'Revenue YoY %' = DIVIDE ( [Total Revenue] - [Revenue LY], [Revenue LY] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 8f45afbd-2994-4e46-a936-4641fd459aaa
+
+	measure 'Revenue PM' = CALCULATE ( [Total Revenue], DATEADD ( DimDate[Date], -1, MONTH ) )
+		lineageTag: e56b4c81-ab28-47fc-95d2-f096953c7bf3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue MoM %' = DIVIDE ( [Total Revenue] - [Revenue PM], [Revenue PM] )
+		lineageTag: 1d306a36-037a-4389-bc8f-5a4529eb9537
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue YTD' = TOTALYTD ( [Total Revenue], DimDate[Date] )
+		lineageTag: 2fe480d4-a2fc-458d-a8cc-6d9ac8584d07
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue MTD' = TOTALMTD ( [Total Revenue], DimDate[Date] )
+		lineageTag: 8aaa46dd-cfe5-4c3a-a3ae-7a3975842b9f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue QTD' = TOTALQTD ( [Total Revenue], DimDate[Date] )
+		lineageTag: 585b07a1-6437-4375-83d1-519e2060bc8c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue 3M Moving Avg' = AVERAGEX ( DATESINPERIOD ( DimDate[Date], MAX ( DimDate[Date] ), -3, MONTH ), [Total Revenue] )
+		lineageTag: be16a898-daa9-41d2-a7b4-cdbc147062e8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue Running Total' = CALCULATE ( [Total Revenue], FILTER ( ALLSELECTED ( DimDate[Date] ), DimDate[Date] <= MAX ( DimDate[Date] ) ) )
+		lineageTag: 6bdcfcf2-a6cc-46be-8eef-2acab865d0b2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Ramadan Revenue' = CALCULATE ( [Total Revenue], DimDate[IsRamadan] = 1 )
+		lineageTag: 4235e98c-5358-4f06-9df4-9a8ff83c66b3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Ramadan Days' = CALCULATE ( COUNTROWS ( DimDate ), DimDate[IsRamadan] = 1 )
+		formatString: 0
+		lineageTag: 548629b4-b653-4406-9217-4384f4091a23
+
+	measure 'Ramadan Revenue per Day' = DIVIDE ( [Ramadan Revenue], [Ramadan Days] )
+		lineageTag: 81d514a0-7149-4e79-916c-13a610d38639
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Non-Ramadan Revenue per Day' = DIVIDE ( [Total Revenue] - [Ramadan Revenue], COUNTROWS ( DimDate ) - [Ramadan Days] )
+		lineageTag: b54cf125-2978-4cfa-910a-220c1b189a73
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Ramadan Lift %' = DIVIDE ( [Ramadan Revenue per Day] - [Non-Ramadan Revenue per Day], [Non-Ramadan Revenue per Day] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 20bc2bc2-5896-4c0a-b121-ee3fcf6ad410
+
+	column Column
+		formatString: 0
+		lineageTag: f9cffa0e-0c89-41a7-8e68-bc581efe80f0
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'time intelligance' = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = d797890d579544a4a332728100f1efa8
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

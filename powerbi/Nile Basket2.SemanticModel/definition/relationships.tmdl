@@ -1,0 +1,30 @@
+relationship AutoDetected_22929a28-87fa-4c7b-9af9-a8847956df17
+	fromColumn: FactSales.ProductCode
+	toColumn: Dimproduct.ProductCode
+
+relationship 3fea35d2-21ea-411f-90ad-c680210a6884
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Dimstore.OpenDate
+	toColumn: LocalDateTable_3c472093-90b8-477d-8aff-7c3560c2ad14.Date
+
+relationship AutoDetected_86df38d0-d9de-4730-817c-b50ab84284ab
+	fromColumn: FactSales.StoreCode
+	toColumn: Dimstore.StoreCode
+
+relationship 3cecdcab-4107-42e4-8f7b-e0633b3726fb
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Dimcustomer.JoinDate
+	toColumn: LocalDateTable_9a993cfc-a976-4f39-b202-c0c516075f15.Date
+
+relationship AutoDetected_a8e7fe91-b19d-4ffd-8258-8ac097255f96
+	fromColumn: FactSales.CustomerID
+	toColumn: Dimcustomer.CustomerID
+
+relationship AutoDetected_4273235d-c139-4649-8b6c-df32dcf1228f
+	fromColumn: FactSales.Channel
+	toColumn: DimChannel.Channel
+
+relationship c6d48b22-dd24-c974-cfe4-42097035f94d
+	fromColumn: FactSales.TxnDate
+	toColumn: DimDate.Date
+

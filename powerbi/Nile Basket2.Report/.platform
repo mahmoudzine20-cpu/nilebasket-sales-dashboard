@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Nile Basket2"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b11248f9-5084-43ce-998f-ed3b7c8d5c9d"
+  }
+}

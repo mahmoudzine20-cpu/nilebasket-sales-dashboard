@@ -1,0 +1,31 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["FactSales","Dimproduct","Dimstore","Dimcustomer","DimChannel"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table FactSales
+ref table DateTableTemplate_452bb0a4-7416-4f06-b60b-23acc3de4e61
+ref table Dimproduct
+ref table Dimstore
+ref table LocalDateTable_3c472093-90b8-477d-8aff-7c3560c2ad14
+ref table Dimcustomer
+ref table LocalDateTable_9a993cfc-a976-4f39-b202-c0c516075f15
+ref table DimChannel
+ref table DimDate
+ref table KPI
+ref table 'time intelligance'
+ref table Ranking
+ref table Ratio
+
+ref cultureInfo en-US
+

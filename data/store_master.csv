@@ -1,0 +1,13 @@
+StoreCode,StoreName,City,Region,StoreFormat,OpenDate
+ST-01,Nasr City,Cairo,Greater Cairo,Hypermarket,2019-03-01
+ST-02,Maadi,Cairo,Greater Cairo,Supermarket,2020-07-15
+ST-03,Heliopolis,Cairo,Greater Cairo,Supermarket,2018-11-20
+ST-04,Downtown,Cairo,Greater Cairo,Express,2021-02-10
+ST-05,Zamalek,Cairo,Greater Cairo,Express,2022-05-05
+ST-06,Dokki,Giza,Greater Cairo,Supermarket,2017-09-01
+ST-07,Mohandessin,Giza,Greater Cairo,Supermarket,2019-12-12
+ST-08,Sheikh Zayed,Giza,Greater Cairo,Hypermarket,2020-01-25
+ST-09,6th of October,Giza,Greater Cairo,Express,2021-08-30
+ST-10,Smouha,Alexandria,Alexandria,Hypermarket,2016-04-18
+ST-11,Sidi Gaber,Alexandria,Alexandria,Supermarket,2018-06-06
+ST-12,Mansoura City Centre,Mansoura,Delta,Supermarket,2022-10-01

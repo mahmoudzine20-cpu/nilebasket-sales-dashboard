@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "02c24f74e52ab102dc30",
+  "displayName": "Customers",
+  "displayOption": "FitToPage",
+  "height": 900,
+  "width": 1600,
+  "pageBinding": {
+    "name": "891f0b3edc88bb490e0a",
+    "type": "Default",
+    "parameters": []
+  }
+}

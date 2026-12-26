@@ -1,0 +1,266 @@
+table FactSales
+	lineageTag: 51e4ee79-0c92-4c98-a1ff-ba23dc2b4a37
+
+	column ReceiptNo
+		dataType: string
+		lineageTag: 1675821c-e20d-4c54-a465-c5e6f6b01030
+		summarizeBy: none
+		sourceColumn: ReceiptNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column LineNo
+		dataType: int64
+		formatString: 0
+		lineageTag: 432ce5c9-6981-4e04-ba7b-b5b5410784c0
+		summarizeBy: sum
+		sourceColumn: LineNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column TxnDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 40a7d47e-9a5c-4d45-bac3-9fa7de990dbb
+		summarizeBy: none
+		sourceColumn: TxnDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column TxnTime
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 3cce7e9f-43fe-4f38-9616-c49e98c77852
+		summarizeBy: none
+		sourceColumn: TxnTime
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column StoreCode
+		dataType: string
+		lineageTag: 2b50e261-67ad-407a-97a6-a022efab1bd4
+		summarizeBy: none
+		sourceColumn: StoreCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Channel
+		dataType: string
+		lineageTag: a8bd2a09-bd4a-46eb-a341-3a6b0b201e34
+		summarizeBy: none
+		sourceColumn: Channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerID
+		dataType: string
+		lineageTag: 6fa239f1-8bbf-48fa-bf53-8e2dd475de83
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductCode
+		dataType: string
+		lineageTag: eaf0382e-4e97-4f5c-be1d-dfd60606cbdf
+		summarizeBy: none
+		sourceColumn: ProductCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 0ffd12a8-b385-43c4-91b0-6ef6c64db34d
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitPrice
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d9917e38-6715-4b48-92ec-1b4c375463b5
+		summarizeBy: sum
+		sourceColumn: UnitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+	column HourNumber = VALUE ( 'FactSales'[Hour] )
+		isHidden
+		formatString: 0
+		lineageTag: 3f9c1a52-8d47-4e10-9a3b-7c1d2e4f6a88
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Hour
+		dataType: string
+		lineageTag: 79e9fe14-cb6f-4b8f-bb5c-624b6f10ce1a
+		summarizeBy: none
+		sourceColumn: Hour
+
+		annotation SummarizationSetBy = Automatic
+
+	column GrossAmount
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 4f4c7339-ebd1-44bd-aa01-b1879976e8bf
+		summarizeBy: sum
+		sourceColumn: GrossAmount
+
+		annotation SummarizationSetBy = Automatic
+
+	column DiscountAmount
+		dataType: double
+		formatString: #,0.00
+		lineageTag: efb1cd09-f75d-4edc-934e-532c4ac0d230
+		summarizeBy: sum
+		sourceColumn: DiscountAmount
+
+		annotation SummarizationSetBy = Automatic
+
+	column NetAmount
+		dataType: double
+		formatString: #,0.00
+		lineageTag: fb4a96e2-e42d-4c92-b489-ea2344a2ff23
+		summarizeBy: sum
+		sourceColumn: NetAmount
+
+		annotation SummarizationSetBy = Automatic
+
+	column DiscountPct
+		dataType: string
+		lineageTag: c9801d51-5d97-4b90-8d86-e65fdde2c361
+		summarizeBy: none
+		sourceColumn: DiscountPct
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactSales = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\mahmoudzain\Downloads\NileBasket-PowerBI-Kit-e072a206\NileBasket-PowerBI-Kit\data\raw_transactions.csv"),[Delimiter=",", Columns=19, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ReceiptNo", type text}, {"LineNo", Int64.Type}, {"TxnDate", type text}, {"TxnTime", type time}, {"StoreCode", type text}, {"StoreName", type text}, {"City", type text}, {"Region", type text}, {"Channel", type text}, {"CustomerID", type text}, {"CustomerName", type text}, {"ProductCode", type text}, {"ProductName", type text}, {"Category", type text}, {"Quantity", type text}, {"UnitPrice", type text}, {"DiscountPct", type number}, {"PaymentMethod", type text}, {"LineTotal", type text}}),
+				    #"Trimmed Text" = Table.TransformColumns(#"Changed Type",{{"ReceiptNo", Text.Trim, type text}}),
+				    #"Cleaned Text" = Table.TransformColumns(#"Trimmed Text",{{"ReceiptNo", Text.Clean, type text}}),
+				    #"Trimmed Text1" = Table.TransformColumns(#"Cleaned Text",{{"StoreCode", Text.Trim, type text}}),
+				    #"Cleaned Text1" = Table.TransformColumns(#"Trimmed Text1",{{"StoreCode", Text.Clean, type text}}),
+				    #"Trimmed Text2" = Table.TransformColumns(#"Cleaned Text1",{{"StoreName", Text.Trim, type text}}),
+				    #"Cleaned Text2" = Table.TransformColumns(#"Trimmed Text2",{{"StoreName", Text.Clean, type text}}),
+				    #"Trimmed Text3" = Table.TransformColumns(#"Cleaned Text2",{{"City", Text.Trim, type text}}),
+				    #"Cleaned Text3" = Table.TransformColumns(#"Trimmed Text3",{{"City", Text.Clean, type text}}),
+				    #"Trimmed Text4" = Table.TransformColumns(#"Cleaned Text3",{{"Region", Text.Trim, type text}}),
+				    #"Cleaned Text4" = Table.TransformColumns(#"Trimmed Text4",{{"Region", Text.Clean, type text}}),
+				    #"Trimmed Text5" = Table.TransformColumns(#"Cleaned Text4",{{"Channel", Text.Trim, type text}}),
+				    #"Cleaned Text5" = Table.TransformColumns(#"Trimmed Text5",{{"Channel", Text.Clean, type text}}),
+				    #"Trimmed Text6" = Table.TransformColumns(#"Cleaned Text5",{{"CustomerID", Text.Trim, type text}}),
+				    #"Cleaned Text6" = Table.TransformColumns(#"Trimmed Text6",{{"CustomerID", Text.Clean, type text}}),
+				    #"Trimmed Text7" = Table.TransformColumns(#"Cleaned Text6",{{"CustomerName", Text.Trim, type text}}),
+				    #"Cleaned Text7" = Table.TransformColumns(#"Trimmed Text7",{{"CustomerName", Text.Clean, type text}}),
+				    #"Uppercased Text" = Table.TransformColumns(#"Cleaned Text7",{{"CustomerName", Text.Upper, type text}, {"Channel", Text.Upper, type text}}),
+				    #"Trimmed Text8" = Table.TransformColumns(#"Uppercased Text",{{"ProductCode", Text.Trim, type text}}),
+				    #"Cleaned Text8" = Table.TransformColumns(#"Trimmed Text8",{{"ProductCode", Text.Clean, type text}}),
+				    #"Trimmed Text9" = Table.TransformColumns(#"Cleaned Text8",{{"ProductName", Text.Trim, type text}}),
+				    #"Cleaned Text9" = Table.TransformColumns(#"Trimmed Text9",{{"ProductName", Text.Clean, type text}}),
+				    #"Trimmed Text10" = Table.TransformColumns(#"Cleaned Text9",{{"Category", Text.Trim, type text}}),
+				    #"Cleaned Text10" = Table.TransformColumns(#"Trimmed Text10",{{"Category", Text.Clean, type text}}),
+				    #"Trimmed Text11" = Table.TransformColumns(#"Cleaned Text10",{{"PaymentMethod", Text.Trim, type text}}),
+				    #"Cleaned Text11" = Table.TransformColumns(#"Trimmed Text11",{{"PaymentMethod", Text.Clean, type text}}),
+				    #"Removed Duplicates" = Table.Distinct(#"Cleaned Text11"),
+				    #"Added Custom" = Table.AddColumn(#"Removed Duplicates", "TxnDateParsed", each let
+				    t = Text.Trim([TxnDate]),
+				    parsed =
+				        if t = null or t = "" then null
+				        else if Text.Length(t) = 10 and Text.Middle(t, 4, 1) = "-" then try Date.FromText(t, [Format = "yyyy-MM-dd"]) otherwise null
+				        else if Text.Contains(t, "-") and not Text.Contains(t, "/") then try Date.FromText(t, [Format = "dd-MMM-yyyy", Culture = "en-US"]) otherwise null
+				        else if Text.Contains(t, "/") then try Date.FromText(t, [Format = "dd/MM/yyyy"]) otherwise null
+				        else null
+				in
+				    parsed),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Added Custom",{{"TxnDateParsed", type date}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type1", each ([TxnDateParsed] <> null)),
+				    #"Removed Columns" = Table.RemoveColumns(#"Filtered Rows",{"TxnDate"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns",{{"TxnDateParsed", "TxnDate"}}),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Renamed Columns",{"ReceiptNo", "LineNo", "TxnDate", "TxnTime", "StoreCode", "StoreName", "City", "Region", "Channel", "CustomerID", "CustomerName", "ProductCode", "ProductName", "Category", "Quantity", "UnitPrice", "DiscountPct", "PaymentMethod", "LineTotal"}),
+				    #"Added Custom1" = Table.AddColumn(#"Reordered Columns", "Hour", each if[TxnTime]=null then 0
+				else
+				Time.Hour([TxnTime])),
+				    #"Added Custom2" = Table.AddColumn(#"Added Custom1", "QuantityClean", each let
+				    t = Text.Trim([Quantity]),
+				    n = Text.Select(t, {"0".."9", "-", "."}),
+				    v = if n = "" or n = "-" or n = "." then null else Number.FromText(n)
+				in
+				    v),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Added Custom2",{{"QuantityClean", Int64.Type}}),
+				    #"Filtered Rows2" = Table.SelectRows(#"Changed Type2", each [QuantityClean] <= 1000 and [QuantityClean] >= -1000),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Filtered Rows2",{"Quantity"}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Removed Columns1",{{"QuantityClean", "Quantity"}}),
+				    #"Reordered Columns1" = Table.ReorderColumns(#"Renamed Columns1",{"ReceiptNo", "LineNo", "TxnDate", "TxnTime", "StoreCode", "StoreName", "City", "Region", "Channel", "CustomerID", "CustomerName", "ProductCode", "ProductName", "Category", "Quantity", "UnitPrice", "DiscountPct", "PaymentMethod", "LineTotal", "Hour"}),
+				    #"Added Custom3" = Table.AddColumn(#"Reordered Columns1", "unit price clean", each let
+				    t = Text.Trim([UnitPrice]),
+				    n = Text.Select(t, {"0".."9", ".", "-"}),
+				    v = if n = "" or n = "." or n = "-" then null else Number.FromText(n)
+				in
+				    v),
+				    #"Changed Type3" = Table.TransformColumnTypes(#"Added Custom3",{{"unit price clean", type number}}),
+				    #"Filtered Rows3" = Table.SelectRows(#"Changed Type3", each ([unit price clean] <> null)),
+				    #"Removed Columns2" = Table.RemoveColumns(#"Filtered Rows3",{"UnitPrice"}),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Removed Columns2",{{"unit price clean", "UnitPrice"}}),
+				    #"Reordered Columns2" = Table.ReorderColumns(#"Renamed Columns2",{"ReceiptNo", "LineNo", "TxnDate", "TxnTime", "StoreCode", "StoreName", "City", "Region", "Channel", "CustomerID", "CustomerName", "ProductCode", "ProductName", "Category", "Quantity", "UnitPrice", "DiscountPct", "PaymentMethod", "LineTotal", "Hour"}),
+				    #"Filtered Rows4" = Table.SelectRows(#"Reordered Columns2", each [UnitPrice] > 0),
+				    #"Added Custom4" = Table.AddColumn(#"Filtered Rows4", "C", each if [DiscountPct] = null then 0 else [DiscountPct]),
+				    #"Changed Type4" = Table.TransformColumnTypes(#"Added Custom4",{{"C", type number}}),
+				    #"Removed Columns3" = Table.RemoveColumns(#"Changed Type4",{"DiscountPct"}),
+				    #"Renamed Columns3" = Table.RenameColumns(#"Removed Columns3",{{"C", "DiscountPct"}}),
+				    #"Reordered Columns3" = Table.ReorderColumns(#"Renamed Columns3",{"ReceiptNo", "LineNo", "TxnDate", "TxnTime", "StoreCode", "StoreName", "City", "Channel", "Region", "CustomerID", "CustomerName", "ProductCode", "ProductName", "Category", "Quantity", "UnitPrice", "DiscountPct", "PaymentMethod", "LineTotal", "Hour"}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Reordered Columns3","In-Store","In-Store",Replacer.ReplaceText,{"Channel"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","in store","In-Store",Replacer.ReplaceText,{"Channel"}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value1","Instore","In-Store",Replacer.ReplaceText,{"Channel"}),
+				    #"Replaced Value3" = Table.ReplaceValue(#"Replaced Value2","IN-STORE","In-Store",Replacer.ReplaceText,{"Channel"}),
+				    #"Replaced Value4" = Table.ReplaceValue(#"Replaced Value3","in-store","In-Store",Replacer.ReplaceText,{"Channel"}),
+				    #"Trimmed Text12" = Table.TransformColumns(#"Replaced Value4",{{"Channel", Text.Trim, type text}}),
+				    #"Capitalized Each Word" = Table.TransformColumns(#"Trimmed Text12",{{"Channel", Text.Proper, type text}}),
+				    #"Replaced Value5" = Table.ReplaceValue(#"Capitalized Each Word","In Store","In-Store",Replacer.ReplaceText,{"Channel"}),
+				    #"Filtered Rows5" = Table.SelectRows(#"Replaced Value5", each true),
+				    #"Replaced Value6" = Table.ReplaceValue(#"Filtered Rows5","Instore","In-Store",Replacer.ReplaceText,{"Channel"}),
+				    #"Replaced Value7" = Table.ReplaceValue(#"Replaced Value6","On-line","Online",Replacer.ReplaceText,{"Channel"}),
+				    #"Replaced Value8" = Table.ReplaceValue(#"Replaced Value7","On-line","Online",Replacer.ReplaceText,{"Channel"}),
+				    #"Replaced Value9" = Table.ReplaceValue(#"Replaced Value8","On-Line","Online",Replacer.ReplaceText,{"Channel"}),
+				    #"Replaced Value10" = Table.ReplaceValue(#"Replaced Value9","Delivery","Delivery App",Replacer.ReplaceText,{"Channel"}),
+				    #"Replaced Value11" = Table.ReplaceValue(#"Replaced Value10","Delivery App App","Delivery App",Replacer.ReplaceText,{"Channel"}),
+				    #"Filtered Rows6" = Table.SelectRows(#"Replaced Value11", each true),
+				    #"Removed Columns4" = Table.RemoveColumns(#"Filtered Rows6",{"Region"}),
+				    #"Added Custom5" = Table.AddColumn(#"Removed Columns4", "Custom", each let
+				    c = Text.Upper(Text.Trim([CustomerID])),
+				    v = if c = "" or c = "CUST-99999" then "CUST-00000" else c
+				in
+				    v),
+				    #"Removed Columns5" = Table.RemoveColumns(#"Added Custom5",{"CustomerID"}),
+				    #"Renamed Columns4" = Table.RenameColumns(#"Removed Columns5",{{"Custom", "CustomerID"}}),
+				    #"Reordered Columns4" = Table.ReorderColumns(#"Renamed Columns4",{"ReceiptNo", "LineNo", "TxnDate", "TxnTime", "StoreCode", "StoreName", "City", "Channel", "CustomerID", "CustomerName", "ProductCode", "ProductName", "Category", "Quantity", "UnitPrice", "DiscountPct", "PaymentMethod", "LineTotal", "Hour"}),
+				    #"Removed Columns6" = Table.RemoveColumns(#"Reordered Columns4",{"CustomerName"}),
+				    #"Added Custom6" = Table.AddColumn(#"Removed Columns6", "GrossAmount", each Number.Round([Quantity] * [UnitPrice], 2)),
+				    #"Added Custom7" = Table.AddColumn(#"Added Custom6", "DiscountAmount", each Number.Round([GrossAmount] * (if [DiscountPct] > 1 then 0 else [DiscountPct]), 2)),
+				    #"Changed Type5" = Table.TransformColumnTypes(#"Added Custom7",{{"GrossAmount", type number}, {"DiscountAmount", type number}}),
+				    #"Added Custom8" = Table.AddColumn(#"Changed Type5", "NetAmount", each Number.Round([GrossAmount] - [DiscountAmount], 2)),
+				    #"Changed Type6" = Table.TransformColumnTypes(#"Added Custom8",{{"NetAmount", type number}}),
+				    #"Removed Columns7" = Table.RemoveColumns(#"Changed Type6",{"StoreName", "City", "ProductName", "Category", "LineTotal", "PaymentMethod"}),
+				    #"Changed Type7" = Table.TransformColumnTypes(#"Removed Columns7",{{"LineNo", Int64.Type}}),
+				    #"Added Custom9" = Table.AddColumn(#"Changed Type7", "Custom", each if [DiscountPct] > 1 then 0 else [DiscountPct]),
+				    #"Reordered Columns5" = Table.ReorderColumns(#"Added Custom9",{"ReceiptNo", "LineNo", "TxnDate", "TxnTime", "StoreCode", "Channel", "CustomerID", "ProductCode", "Quantity", "UnitPrice", "DiscountPct", "Custom", "Hour", "GrossAmount", "DiscountAmount", "NetAmount"}),
+				    #"Removed Columns8" = Table.RemoveColumns(#"Reordered Columns5",{"DiscountPct"}),
+				    #"Renamed Columns5" = Table.RenameColumns(#"Removed Columns8",{{"Custom", "DiscountPct"}})
+				in
+				    #"Renamed Columns5"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

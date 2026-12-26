@@ -1,0 +1,76 @@
+table Dimstore
+	lineageTag: 9c15858f-aff2-4b03-891e-d2ffa2d7bbd0
+
+	column StoreCode
+		dataType: string
+		lineageTag: 158b76a0-83bc-4904-bdff-d4ee1a997f5b
+		summarizeBy: none
+		sourceColumn: StoreCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreName
+		dataType: string
+		lineageTag: d45fc015-c40f-437c-b3f2-992d91b65551
+		summarizeBy: none
+		sourceColumn: StoreName
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 05517ebd-7bb6-4eae-999c-65df4d15b630
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 102abb34-0746-4a72-ac31-1974953d554b
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreFormat
+		dataType: string
+		lineageTag: baa6e3fc-4310-4f5f-8353-f0421e7b5d96
+		summarizeBy: none
+		sourceColumn: StoreFormat
+
+		annotation SummarizationSetBy = Automatic
+
+	column OpenDate
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 1cbddbc8-be7d-4710-b9eb-178fc582e7ad
+		summarizeBy: none
+		sourceColumn: OpenDate
+
+		variation Variation
+			isDefault
+			relationship: 3fea35d2-21ea-411f-90ad-c680210a6884
+			defaultHierarchy: LocalDateTable_3c472093-90b8-477d-8aff-7c3560c2ad14.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Dimstore = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\mahmoudzain\Downloads\NileBasket-PowerBI-Kit-e072a206\NileBasket-PowerBI-Kit\data\store_master.csv"),[Delimiter=",", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"StoreCode", type text}, {"StoreName", type text}, {"City", type text}, {"Region", type text}, {"StoreFormat", type text}, {"OpenDate", type date}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

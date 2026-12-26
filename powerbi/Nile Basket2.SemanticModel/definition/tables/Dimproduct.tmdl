@@ -1,0 +1,78 @@
+table Dimproduct
+	lineageTag: 744843f6-d890-4a0f-917f-b2c86a54ed84
+
+	column ProductCode
+		dataType: string
+		lineageTag: 716f2952-6dce-4a15-acc5-e1ab0ea558d5
+		summarizeBy: none
+		sourceColumn: ProductCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductName
+		dataType: string
+		lineageTag: 26f24e66-3a82-4e29-9b13-fecdbd4c0663
+		summarizeBy: none
+		sourceColumn: ProductName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: d42a8fd1-6117-400a-bc5e-cb15ca7e5fb4
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subcategory
+		dataType: string
+		lineageTag: 0deb715e-c2e2-48e6-93ef-83b1bc3b520c
+		summarizeBy: none
+		sourceColumn: Subcategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column Brand
+		dataType: string
+		lineageTag: 64af98ea-134a-4db6-9fd7-06198ff74280
+		summarizeBy: none
+		sourceColumn: Brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitCost
+		dataType: double
+		isHidden
+		lineageTag: 858afb26-bad4-4c74-a2cf-cdc541baefc7
+		summarizeBy: none
+		sourceColumn: UnitCost
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UnitOfMeasure
+		dataType: string
+		lineageTag: dbc0eca0-bf11-456b-9c5b-aa097b4b3c62
+		summarizeBy: none
+		sourceColumn: UnitOfMeasure
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dimproduct = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\mahmoudzain\Downloads\NileBasket-PowerBI-Kit-e072a206\NileBasket-PowerBI-Kit\data\product_master.csv"),[Delimiter=",", Columns=7, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ProductCode", type text}, {"ProductName", type text}, {"Category", type text}, {"Subcategory", type text}, {"Brand", type text}, {"UnitCost", type number}, {"UnitOfMeasure", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

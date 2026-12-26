@@ -1,0 +1,61 @@
+table Ratio
+	lineageTag: 7e6965ed-abc7-4d8f-b752-683e9ac85aa0
+
+	measure 'Discount Rate %' = DIVIDE ( [Total Discount], [Gross Revenue] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 5ec4efce-ff7c-4732-8866-730e3a6cd1fc
+
+	measure 'Units per Transaction' = DIVIDE ( [Total Units], [Total Transactions] )
+		lineageTag: 1ac01b24-806d-4b8e-8cf4-c82831190af6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Lines per Transaction' = DIVIDE ( [Total Lines], [Total Transactions] )
+		lineageTag: ba244a2b-50cb-4e7c-a7fe-03e5fadffe73
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue per Unit' = DIVIDE ( [Total Revenue], [Total Units] )
+		lineageTag: 88eda2de-5682-41ed-89e7-aad2fd865f77
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue per Customer' = DIVIDE ( [Total Revenue], [Active Customers] )
+		lineageTag: 6807c63c-08e9-4f13-8f85-db7359da0816
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Return Lines' = CALCULATE ( COUNTROWS ( FactSales ), FactSales[Quantity] < 0 )
+		formatString: 0
+		lineageTag: 7eb953bc-2be7-4ec5-ad1b-0bacc6d21e6a
+
+	measure 'Return Rate %' = DIVIDE ( [Return Lines], [Total Lines] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 41d15124-bd1d-44a5-a64b-51fe44b393ac
+
+	measure 'Share of Total Revenue' = DIVIDE ( [Total Revenue], CALCULATE ( [Total Revenue], ALLSELECTED () ) )
+		lineageTag: 60735352-8617-42f9-9514-eb4858f52e21
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Walk-in Share %' = DIVIDE ( CALCULATE ( [Total Revenue], FactSales[CustomerID] = "CUST-00000" ), [Total Revenue] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 43772d02-f707-4a65-a303-1e15ce4f0e9d
+
+	column Column
+		formatString: 0
+		lineageTag: 6ab7157e-bfcc-4625-9fc2-56ad8fd977c9
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Ratio = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = dc2b3f63d56845b292e8f9be3eae3a63
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

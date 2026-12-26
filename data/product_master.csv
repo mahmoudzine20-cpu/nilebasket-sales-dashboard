@@ -1,0 +1,47 @@
+ProductCode,ProductName,Category,Subcategory,Brand,UnitCost,UnitOfMeasure
+P-1001,Safa Cola 1L,Beverages,Carbonated Drinks,Safa,9.30,Bottle
+P-1002,Safa Cola 330ml,Beverages,Carbonated Drinks,Safa,4.80,Can
+P-1003,Safa Lemon 1L,Beverages,Carbonated Drinks,Safa,8.68,Bottle
+P-1004,Zahra Orange Juice 1L,Beverages,Juice,Zahra,14.52,Carton
+P-1005,Zahra Mango Nectar 1L,Beverages,Juice,Zahra,15.84,Carton
+P-1006,Nile Water 1.5L,Beverages,Water,Nile,3.30,Bottle
+P-1007,Nile Water 600ml,Beverages,Water,Nile,1.93,Bottle
+P-1008,Horus Tea 250g,Beverages,Hot Drinks,Horus,31.50,Pack
+P-1009,Wadi Coffee 200g,Beverages,Hot Drinks,Wadi,53.04,Jar
+P-1010,Nile Dairy Full Cream Milk 1L,Dairy,Milk,Nile Dairy,24.96,Carton
+P-1011,Nile Dairy Skimmed Milk 1L,Dairy,Milk,Nile Dairy,26.52,Carton
+P-1012,Nile Dairy Plain Yoghurt 500g,Dairy,Yoghurt,Nile Dairy,19.24,Tub
+P-1013,Delta White Cheese 500g,Dairy,Cheese,Delta,44.08,Pack
+P-1014,Delta Roumi Cheese 250g,Dairy,Cheese,Delta,54.00,Pack
+P-1015,Delta Cheddar Slices 200g,Dairy,Cheese,Delta,47.36,Pack
+P-1016,Delta Butter 250g,Dairy,Butter,Delta,76.00,Pack
+P-1017,Delta Baladi Bread Pack,Bakery,Bread,Delta,7.00,Pack
+P-1018,Delta Toast 600g,Bakery,Bread,Delta,20.16,Pack
+P-1019,Zahra Swiss Roll 200g,Bakery,Cakes,Zahra,11.70,Pack
+P-1020,Horus Chips Salt 90g,Snacks,Chips,Horus,6.96,Bag
+P-1021,Horus Chips Cheese 90g,Snacks,Chips,Horus,6.96,Bag
+P-1022,Zahra Biscuits 200g,Snacks,Biscuits,Zahra,9.30,Pack
+P-1023,Horus Chocolate Bar 40g,Snacks,Chocolate,Horus,12.00,Bar
+P-1024,Wadi Mixed Nuts 250g,Snacks,Nuts,Wadi,79.20,Pack
+P-1025,Delta Frozen Mixed Veg 400g,Frozen,Frozen Vegetables,Delta,26.60,Pack
+P-1026,Delta Frozen Peas 400g,Frozen,Frozen Vegetables,Delta,23.80,Pack
+P-1027,Horus Frozen Pizza 350g,Frozen,Ready Meals,Horus,57.80,Box
+P-1028,Zahra Ice Cream 1L,Frozen,Ice Cream,Zahra,46.20,Tub
+P-1029,Tomatoes 1kg,Fresh Produce,Vegetables,Local,9.60,kg
+P-1030,Potatoes 1kg,Fresh Produce,Vegetables,Local,11.20,kg
+P-1031,Onions 1kg,Fresh Produce,Vegetables,Local,8.80,kg
+P-1032,Bananas 1kg,Fresh Produce,Fruits,Local,17.16,kg
+P-1033,Apples 1kg,Fresh Produce,Fruits,Local,34.20,kg
+P-1034,Oranges 1kg,Fresh Produce,Fruits,Local,11.70,kg
+P-1035,Fresh Chicken Whole 1kg,Meat & Poultry,Chicken,Local,77.90,kg
+P-1036,Beef Minced 500g,Meat & Poultry,Beef,Local,117.60,Pack
+P-1037,Nile Tilapia 1kg,Meat & Poultry,Fish,Local,68.00,kg
+P-1038,Safa Dish Soap 750ml,Household,Cleaning,Safa,22.75,Bottle
+P-1039,Safa Bleach 1L,Household,Cleaning,Safa,11.16,Bottle
+P-1040,Safa Kitchen Towel 2pk,Household,Paper,Safa,27.72,Pack
+P-1041,Safa Laundry Powder 3kg,Household,Laundry,Safa,122.10,Box
+P-1042,Horus Toothpaste 100ml,Personal Care,Oral Care,Horus,25.08,Tube
+P-1043,Horus Shampoo 400ml,Personal Care,Hair Care,Horus,59.84,Bottle
+P-1044,Horus Soap Bar 120g,Personal Care,Bath,Horus,8.40,Bar
+P-1045,Zahra Diapers M 40s,Baby,Diapers,Zahra,148.20,Pack
+P-1046,Nile Baby Formula 400g,Baby,Formula,Nile,168.00,Tin

@@ -1,0 +1,83 @@
+table KPI
+	lineageTag: caeeac41-1f20-481d-9229-e878bcdce67f
+
+	measure 'Total Revenue' = SUM ( FactSales[NetAmount] )
+		lineageTag: 55eb356f-0b9d-4d49-b959-6caed4a9be76
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Gross Revenue' = SUM ( FactSales[GrossAmount] )
+		lineageTag: fc3aa290-f147-4fc4-8552-444863f8eeb1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Discount' = SUM ( FactSales[DiscountAmount] )
+		lineageTag: 457c5edc-cccb-4acc-8ff2-b69b00e14cd6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Units' = SUM ( FactSales[Quantity] )
+		formatString: 0
+		lineageTag: d6c7518e-1c34-41d9-b504-726e844b8c13
+
+	measure 'Total Transactions' = DISTINCTCOUNT ( FactSales[ReceiptNo] )
+		formatString: 0
+		lineageTag: 5b5c3263-2711-440e-9fab-4e26cd349535
+
+	measure 'Total Lines' = COUNTROWS ( FactSales )
+		formatString: 0
+		lineageTag: 52f51d6d-178b-4c35-8ed9-d2cadf0b9c74
+
+	measure 'Avg Basket Value' = DIVIDE ( [Total Revenue], [Total Transactions] )
+		lineageTag: da5e1d26-923d-4d08-a4dc-47bdc629fb52
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Line Value' = DIVIDE ( [Total Revenue], [Total Lines] )
+		lineageTag: ec9b9e09-b64b-4d69-ba44-1317388bae53
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Active Customers' = CALCULATE ( DISTINCTCOUNT ( FactSales[CustomerID] ), FactSales[CustomerID] <> "CUST-00000" )
+		formatString: 0
+		lineageTag: c05e51bc-ace4-4700-8423-2351295da59c
+
+	measure 'Active Products' = DISTINCTCOUNT ( FactSales[ProductCode] )
+		formatString: 0
+		lineageTag: ea669f92-1935-4899-86cf-cc127dbac676
+
+	measure 'Active Stores' = DISTINCTCOUNT ( FactSales[StoreCode] )
+		formatString: 0
+		lineageTag: 5c34a553-743c-4952-bb41-def412c115ba
+
+	measure 'Days with Sales' = DISTINCTCOUNT ( FactSales[TxnDate] )
+		formatString: 0
+		lineageTag: efa91906-0ecf-4812-981c-a3868d94808e
+
+	measure 'Revenue per Day' = DIVIDE ( [Total Revenue], [Days with Sales] )
+		lineageTag: 710ef93d-8884-4ea7-b75c-8b5e98251f55
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Transactions per Day' = DIVIDE ( [Total Transactions], [Days with Sales] )
+		lineageTag: bcea8ff5-941f-4821-86d7-5181cd576664
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Column
+		formatString: 0
+		lineageTag: 8ae55cd2-e7e9-42a9-83e7-de922d7a7c9c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition KPI = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = c9f188e97abc4d3e963c601e1d4d17ae
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+
