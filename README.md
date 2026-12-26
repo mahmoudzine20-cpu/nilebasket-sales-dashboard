@@ -26,6 +26,21 @@ About 20,000 raw POS transaction rows, cleaned down to **19,435 valid line items
 
 Revenue grew from EGP 511,224 in 2023 to EGP 694,448 in 2024 and EGP 901,642 in 2025 — **+76% over two years**.
 
+## Cleaning the data
+
+The raw extract is 20,000 POS lines, exported the way the till actually wrote them: mixed date formats, numbers stored as text, three spellings for every channel. The cleaning runs entirely in Power Query, so every step is visible in `powerbi/` and re-runnable.
+
+1. **Text columns.** Every text field is trimmed and stripped of non-printable characters, and customer names are uppercased, so `"Cairo "` and `"cairo"` are not two different cities.
+2. **Duplicates.** Fully duplicated rows are removed.
+3. **Dates.** `TxnDate` arrives in three formats at once: `2023-01-31`, `31-Jan-2023` and `31/01/2023`. Each is parsed with its own explicit format. A row whose date matches none of them is dropped rather than guessed, because a wrong date quietly moves revenue into the wrong month and takes the year-on-year comparison with it.
+4. **Numbers stored as text.** `Quantity` and `UnitPrice` carry stray characters. Digits are extracted, non-numeric and non-positive unit prices are dropped, and quantities are sanity-bounded to plus or minus 1000 to kill data-entry typos.
+5. **Missing discounts.** A null `DiscountPct` becomes 0, so it does not fall out of an average.
+6. **Channel.** Three channels appear under eight spellings: `in store`, `Instore`, `IN-STORE`, `On-line`, `On-Line`, `Delivery`, `Delivery App`. All are normalised to In-Store, Online and Delivery App.
+7. **Redundant columns.** `Region` is dropped. The store master owns geography, and duplicating it in the fact table only invites the two copies to disagree.
+8. **Anonymous customers.** Blank and `CUST-99999` customer IDs are mapped to `CUST-00000`, the walk-in pseudo-customer.
+
+That leaves **19,435 valid line items** from 20,000. The 565 that fell out along the way were duplicates, unparseable dates or impossible prices.
+
 ## The model
 
 A star schema: `FactSales` with `DimDate`, `DimProduct`, `DimStore`, `DimCustomer` and `DimChannel`. Measures live in separate `KPI`, `Ratio`, `Ranking` and time-intelligence tables instead of being piled onto the fact table, so the field list stays readable and the measures are reusable.
