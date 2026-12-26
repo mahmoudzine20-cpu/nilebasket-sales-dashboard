@@ -35,17 +35,32 @@ The raw extract is 20,000 POS lines, exported the way the till actually wrote th
 3. **Dates.** `TxnDate` arrives in three formats at once: `2023-01-31`, `31-Jan-2023` and `31/01/2023`. Each is parsed with its own explicit format. A row whose date matches none of them is dropped rather than guessed, because a wrong date quietly moves revenue into the wrong month and takes the year-on-year comparison with it.
 4. **Numbers stored as text.** `Quantity` and `UnitPrice` carry stray characters. Digits are extracted, non-numeric and non-positive unit prices are dropped, and quantities are sanity-bounded to plus or minus 1000 to kill data-entry typos.
 5. **Missing discounts.** A null `DiscountPct` becomes 0, so it does not fall out of an average.
-6. **Channel.** Three channels appear under eight spellings: `in store`, `Instore`, `IN-STORE`, `On-line`, `On-Line`, `Delivery`, `Delivery App`. All are normalised to In-Store, Online and Delivery App.
+6. **Channel.** Three channels appear under several spellings: `in store`, `Instore`, `IN-STORE`, `in-store`, `On-line`, `On-Line`, `Delivery`, `Delivery App`. All are normalised to In-Store, Online and Delivery App.
 7. **Redundant columns.** `Region` is dropped. The store master owns geography, and duplicating it in the fact table only invites the two copies to disagree.
 8. **Anonymous customers.** Blank and `CUST-99999` customer IDs are mapped to `CUST-00000`, the walk-in pseudo-customer.
 
 That leaves **19,435 valid line items** from 20,000. The 565 that fell out along the way were duplicates, unparseable dates or impossible prices.
 
-## The model
+## The model and its relationships
 
-A star schema: `FactSales` with `DimDate`, `DimProduct`, `DimStore`, `DimCustomer` and `DimChannel`. Measures live in separate `KPI`, `Ratio`, `Ranking` and time-intelligence tables instead of being piled onto the fact table, so the field list stays readable and the measures are reusable.
+![Star schema](images/star-schema.png)
 
-One analytical decision worth calling out: `CUST-00000` is a walk-in pseudo-customer, not a person. It is excluded from every top-customer ranking. Leaving it in produces a "best customer" who is actually the anonymous majority of the business.
+One fact table, five dimensions, and every relationship many-to-one from `FactSales` on a single text key, filtering one way only. Nothing in the model leaves you guessing which direction a filter travels.
+
+| From | To | Key |
+| --- | --- | --- |
+| `FactSales` | `DimDate` | `TxnDate` to `Date` |
+| `FactSales` | `DimProduct` | `ProductCode` |
+| `FactSales` | `DimStore` | `StoreCode` |
+| `FactSales` | `DimCustomer` | `CustomerID` |
+| `FactSales` | `DimChannel` | `Channel` |
+
+Measures live in separate `KPI`, `Ratio`, `Ranking` and time-intelligence tables instead of being piled onto the fact table, so the field list stays readable and the measures are reusable across pages.
+
+Two analytical decisions worth calling out:
+
+- `CUST-00000` is a walk-in pseudo-customer, not a person. It is excluded from every top-customer ranking. Leaving it in produces a "best customer" who is actually the anonymous majority of the business.
+- `FactSales.Hour` is stored as text for readability, so a hidden numeric `HourNumber` column carries the sort order. Without it the hour axis sorts alphabetically and 10am lands before 2am.
 
 ## The pages
 
